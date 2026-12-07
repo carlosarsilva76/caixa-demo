@@ -43,6 +43,7 @@
       const T=this._tab(); LOG.push(this.op+' '+this.t+' '+this.cols);
       if(this.op==='insert'||this.op==='upsert'){
         const out=this.rows.map(r=>{ const n={id:r.id??(nextId++), criado_em:new Date().toISOString(), ...r}; const i=T.findIndex(x=>x.id===n.id); if(i>=0) T[i]={...T[i],...n}; else T.push(n); return n; });
+        if(this.t==='caixa_envios_email') out.forEach(n=>{n.estado=n.estado||'pendente';setTimeout(()=>{const r=DB().caixa_envios_email.find(x=>x.id===n.id);if(r){r.estado='enviado';r.enviado_em=new Date().toISOString();}},6000);});  // na Demo o «Mac» envia sozinho
         return {data:this.ret?(this.one?out[0]:out):null, error:null};
       }
       let R=T.filter(r=>this.f.every(fn=>fn(r)));
