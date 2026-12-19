@@ -35,7 +35,36 @@
     db.caixa_medicos_lanc.push({id:mlid++,medico_id:'m2',mes,total_faturado:R(6000,8500),exames:R(90,200),outros:R(0,120)});
     db.caixa_medicos_lanc.push({id:mlid++,medico_id:'m3',mes,total_faturado:R(7000,9500),lab_protese:R(500,900),branqueamentos:R(50,150),exames:R(100,220),salario:0});
     db.caixa_medicos_lanc.push({id:mlid++,medico_id:'m4',mes,total_faturado:R(5000,7500),exames:R(80,180),outros:R(0,90)});}
-  db.caixa_docs=[];let did=1;const DU='00000000-0000-0000-0000-000000000demo';[[1,'Contrato de trabalho','2019-03-01'],[2,'Contrato de trabalho','2021-09-15'],[2,'Adenda / renovação','2024-09-15']].forEach(([fid,desc,dt],i)=>db.caixa_docs.push({id:'d0c00000-0000-4000-8000-00000000000'+(i+1),tipo:'func_doc',clinica_id:null,data:dt,descricao:desc,path:`${DU}/funcionarios/${fid}/contrato_${i+1}.pdf`,filename:`${desc.split(' ')[0]}_${fid}.pdf`,mime:'application/pdf'}));for(let m=1;m<hm;m++)['Santander','CGD'].forEach(b=>{if(b==='CGD'&&m===hm-1)return;db.caixa_docs.push({id:did++,tipo:'extrato',descricao:b,data:iso(hy,m,1),path:`demo/extratos/${b}-${m}.pdf`,filename:`Extrato ${b} ${p2(m)}-${hy}.pdf`});});db.caixa_dias_fechados=[];db.caixa_lembretes_disp=[];db.caixa_bancos_regras=[];db.comprovativos=[];
+  db.caixa_docs=[];let did=1;const DU='00000000-0000-0000-0000-000000000demo';[[1,'Contrato de trabalho','2019-03-01'],[2,'Contrato de trabalho','2021-09-15'],[2,'Adenda / renovação','2024-09-15']].forEach(([fid,desc,dt],i)=>db.caixa_docs.push({id:'d0c00000-0000-4000-8000-00000000000'+(i+1),tipo:'func_doc',clinica_id:null,data:dt,descricao:desc,path:`${DU}/funcionarios/${fid}/contrato_${i+1}.pdf`,filename:`${desc.split(' ')[0]}_${fid}.pdf`,mime:'application/pdf'}));for(let m=1;m<hm;m++)['Santander','CGD'].forEach(b=>{if(b==='CGD'&&m===hm-1)return;db.caixa_docs.push({id:did++,tipo:'extrato',descricao:b,data:iso(hy,m,1),path:`demo/extratos/${b}-${m}.pdf`,filename:`Extrato ${b} ${p2(m)}-${hy}.pdf`});});
+  // Arquivo (v19/12): pastas e documentos inventados
+  (function(){const P=[
+    {nome:'Urbaser',slug:'urbaser',por_clinica:true,palavras:['urbaser|ambimed','dosimetr'],cats:['Guia de envio de dosímetros','Relatório trimestral de dosimetria','Outro']},
+    {nome:'Contratos',slug:'contratos',por_clinica:false,palavras:['contrato'],cats:['Contrato de prestação de serviços','Contrato de arrendamento','Outro']},
+    {nome:'Certificados e licenças',slug:'certificados-e-licencas',por_clinica:true,palavras:['certificado|licenca|alvara'],cats:['Licença de funcionamento','Certificado de equipamento','Outro']},
+    {nome:'Manutenção de equipamentos',slug:'manutencao-de-equipamentos',por_clinica:true,palavras:['manutencao|assistencia tecnica'],cats:['Relatório de manutenção','Orçamento','Outro']},
+    {nome:'Seguros e sinistros',slug:'seguros-e-sinistros',por_clinica:false,palavras:['sinistro|participacao'],cats:['Participação','Correspondência','Outro']}];
+  let n=0;const U=()=>'a7c00000-0000-4000-8000-'+String(++n).padStart(12,'0');
+  P.forEach(p=>db.caixa_docs.push({id:U(),tipo:'arq_pasta',clinica_id:null,data:iso(hy,1,2),descricao:JSON.stringify(p),filename:p.nome,path:''}));
+  const md=(k)=>{const d=new Date(hy,hm-1,hd-k);return iso(d.getFullYear(),d.getMonth()+1,d.getDate());};
+  const A=(slug,cl,dt,desc,fn)=>{const id=U();db.caixa_docs.push({id,tipo:'arq_doc',clinica_id:cl,data:dt,descricao:desc,path:`${DU}/arquivo/${slug}/${id}_${fn}`,filename:fn,mime:'application/pdf'});};
+  A('urbaser',C1,md(23),'Guia de envio de dosímetros','guia_dosimetros_rio.pdf');
+  A('urbaser',C2,md(23),'Guia de envio de dosímetros','guia_dosimetros_praca.pdf');
+  A('urbaser',C1,md(80),'Relatório trimestral de dosimetria (3.º trimestre)','relatorio_dosimetria_T3_rio.pdf');
+  A('urbaser',C2,md(80),'Relatório trimestral de dosimetria (3.º trimestre)','relatorio_dosimetria_T3_praca.pdf');
+  A('urbaser',C1,md(170),'Relatório trimestral de dosimetria (2.º trimestre)','relatorio_dosimetria_T2_rio.pdf');
+  A('contratos',null,iso(hy-2,3,1),'Contrato de arrendamento · Clínica do Rio','contrato_arrendamento_rio.pdf');
+  A('contratos',null,iso(hy-1,6,15),'Contrato de prestação de serviços · Software Clínico Fictício','contrato_software.pdf');
+  A('contratos',null,md(40),'Contrato de manutenção · Equipamentos Demo, Lda','contrato_manutencao.pdf');
+  A('certificados-e-licencas',C1,iso(hy-3,9,10),'Licença de funcionamento','licenca_rio.pdf');
+  A('certificados-e-licencas',C2,iso(hy-1,4,22),'Licença de funcionamento','licenca_praca.pdf');
+  A('certificados-e-licencas',C2,md(60),'Certificado de controlo de qualidade do raio-X','certificado_rx_praca.pdf');
+  A('manutencao-de-equipamentos',C1,md(12),'Relatório de manutenção · autoclave','manutencao_autoclave_rio.pdf');
+  A('manutencao-de-equipamentos',C2,md(95),'Relatório de manutenção · compressor','manutencao_compressor_praca.pdf');
+  A('seguros-e-sinistros',null,iso(hy-1,11,3),'Participação de sinistro · infiltração (exemplo)','participacao_sinistro.pdf');
+  const E=(dt,fn)=>{const id=U();db.caixa_docs.push({id,tipo:'arq_entrada',clinica_id:null,data:dt,descricao:fn.replace(/\.[a-z]+$/,''),path:`${DU}/arquivo/_entrada/${id}_${fn}`,filename:fn,mime:'application/pdf'});};
+  E(md(1),'Digitalização 0412.pdf');E(md(2),'Carta da Câmara Municipal.pdf');E(md(4),'Orçamento cadeira nova.pdf');
+  })();
+  db.caixa_dias_fechados=[];db.caixa_lembretes_disp=[];db.caixa_bancos_regras=[];db.comprovativos=[];
   // funcionários (nomes inventados)
   const F=[['Ana Ribeiro Matos','Assistente dentária',C1,'2019-03-01',1180],['Bruno Carvalho Lopes','Higienista oral',C1,'2021-09-15',1350],
     ['Catarina Sousa Neves','Rececionista',C1,'2018-01-08',1050],['Diana Ferreira Pinto','Assistente dentária',C2,'2022-05-02',1120],
